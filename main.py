@@ -6,7 +6,7 @@ n,m=d[0],d[1];a=d[2:]
 ans=-1
 if n<=1:
     ans=0
-elif m>n*24:
+elif m>n*16:
     # Dense graph: Prim with adjacency lists and a binary heap.
     g=[[] for _ in range(n)]
     for u,v,w in zip(a[0::3],a[1::3],a[2::3]):
@@ -33,4 +33,4 @@ else:
             if cnt==n-1:break
     if cnt==n-1:ans=tot
 os.makedirs(o,exist_ok=1)
-open(o+'/'+f[:-3]+'.out','w').write(str(ans))
+open(o+'/'+f[:-3]+'.out','w').write(str(ans)+'\n')
